@@ -1,1 +1,485 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CoreNews — Upload Engine</title>
+
+    <meta name="description"
+        content="CoreNews video processing and upload optimization engine.">
+
+    <meta name="theme-color" content="#080808">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            CORE<span>NEWS</span><span class="logo-dot">.</span>
+        </a>
+
+        <div class="nav-right">
+            <span class="status-indicator"></span>
+            <span class="status-text">ENGINE ONLINE</span>
+            <span class="version">V1.0</span>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                VIDEO PROCESSING SYSTEM
+            </div>
+
+            <h1>
+                Your videos.<br>
+                <span>Optimized.</span>
+            </h1>
+
+            <p class="hero-description">
+                A dedicated video processing workflow built for
+                quality, compatibility and consistency.
+            </p>
+
+        </section>
+
+
+        <!-- VIDEO UPLOAD -->
+        <section class="panel upload-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">01 / INPUT</span>
+                    <h2>Upload video</h2>
+                </div>
+
+                <span class="file-format">MP4 / MOV</span>
+
+            </div>
+
+
+            <label for="videoInput" class="upload-zone" id="dropZone">
+
+                <div class="upload-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5">
+
+                        <path d="M12 16V4"/>
+                        <path d="M7 9l5-5 5 5"/>
+                        <path d="M4 16v4h16v-4"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Choose your video</h3>
+
+                <p>Tap to browse your files</p>
+
+                <span class="upload-limit">
+                    VIDEO FILES ONLY
+                </span>
+
+            </label>
+
+
+            <input
+                type="file"
+                id="videoInput"
+                accept="video/mp4,video/quicktime,.mp4,.mov"
+                hidden
+            >
+
+
+            <div class="selected-file" id="selectedFile" hidden>
+
+                <div class="file-info">
+
+                    <span class="file-label">SELECTED FILE</span>
+
+                    <strong id="fileName">
+                        No file selected
+                    </strong>
+
+                    <span id="fileSize"></span>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="removeFile"
+                    class="remove-button">
+
+                    REMOVE
+
+                </button>
+
+            </div>
+
+
+            <p
+                class="upload-message"
+                id="uploadMessage"
+                aria-live="polite">
+
+                No video uploaded yet.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- PROCESSING SETTINGS -->
+        <section class="panel settings-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">
+                        02 / CONFIGURATION
+                    </span>
+
+                    <h2>Processing settings</h2>
+                </div>
+
+            </div>
+
+
+            <div class="settings-grid">
+
+
+                <!-- RESOLUTION -->
+                <div class="setting">
+
+                    <label for="resolution">
+                        OUTPUT RESOLUTION
+                    </label>
+
+                    <select id="resolution">
+
+                        <option value="1080x1440" selected>
+                            1080 × 1440 — Portrait
+                        </option>
+
+                        <option value="1080x1920">
+                            1080 × 1920 — Full screen
+                        </option>
+
+                        <option value="1080x1080">
+                            1080 × 1080 — Square
+                        </option>
+
+                        <option value="source">
+                            Keep source resolution
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- FRAME RATE -->
+                <div class="setting">
+
+                    <label for="frameRate">
+                        OUTPUT FRAME RATE
+                    </label>
+
+                    <select id="frameRate">
+
+                        <option value="30">
+                            30 FPS
+                        </option>
+
+                        <option value="60" selected>
+                            60 FPS
+                        </option>
+
+                        <option value="source">
+                            Keep source FPS
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- CODEC -->
+                <div class="setting">
+
+                    <label for="codec">
+                        VIDEO CODEC
+                    </label>
+
+                    <select id="codec">
+
+                        <option value="libx264" selected>
+                            H.264 (AVC)
+                        </option>
+
+                        <option value="libx265">
+                            H.265 (HEVC)
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- QUALITY -->
+                <div class="setting">
+
+                    <label for="quality">
+                        QUALITY PROFILE
+                    </label>
+
+                    <select id="quality">
+
+                        <option value="high" selected>
+                            High Quality
+                        </option>
+
+                        <option value="balanced">
+                            Balanced
+                        </option>
+
+                        <option value="maximum">
+                            Maximum Quality
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- INTERPOLATION -->
+                <div class="setting">
+
+                    <label for="interpolation">
+                        FRAME INTERPOLATION
+                    </label>
+
+                    <select id="interpolation">
+
+                        <option value="off" selected>
+                            Disabled
+                        </option>
+
+                        <option value="30">
+                            Convert to 30 FPS
+                        </option>
+
+                        <option value="60">
+                            Convert to 60 FPS
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- AUDIO -->
+                <div class="setting">
+
+                    <label for="audio">
+                        AUDIO
+                    </label>
+
+                    <select id="audio">
+
+                        <option value="preserve" selected>
+                            Preserve original audio
+                        </option>
+
+                        <option value="remove">
+                            Remove audio
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PROCESSING ENGINE -->
+        <section class="panel processing-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">
+                        03 / EXECUTION
+                    </span>
+
+                    <h2>CoreNews engine</h2>
+                </div>
+
+                <span class="engine-badge">
+                    READY
+                </span>
+
+            </div>
+
+
+            <div class="processing-info">
+
+                <span>PROCESSING MODE</span>
+
+                <strong>
+                    LOCAL VIDEO OPTIMIZATION
+                </strong>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="processButton"
+                class="process-button"
+                disabled>
+
+                <span>PROCESS VIDEO</span>
+
+                <span class="button-arrow">→</span>
+
+            </button>
+
+
+            <div
+                id="processingStatus"
+                class="processing-status"
+                aria-live="polite">
+
+                Waiting for video input.
+
+            </div>
+
+
+            <div
+                id="progressContainer"
+                class="progress-container"
+                hidden>
+
+                <div class="progress-track">
+
+                    <div
+                        id="progressBar"
+                        class="progress-bar">
+                    </div>
+
+                </div>
+
+                <span id="progressText">0%</span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- OUTPUT -->
+        <section class="panel output-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">
+                        04 / OUTPUT
+                    </span>
+
+                    <h2>Processed video</h2>
+                </div>
+
+            </div>
+
+
+            <div
+                class="output-placeholder"
+                id="outputPlaceholder">
+
+                <div class="output-icon">
+                    ↓
+                </div>
+
+                <strong>
+                    No output available
+                </strong>
+
+                <p>
+                    Your processed video will appear here.
+                </p>
+
+            </div>
+
+
+            <div id="outputResult" hidden>
+
+                <strong id="outputName"></strong>
+
+                <a
+                    id="downloadButton"
+                    class="download-button"
+                    href="#"
+                    download>
+
+                    DOWNLOAD VIDEO
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-logo">
+            CORENEWS<span>.</span>
+        </div>
+
+        <p>VIDEO PROCESSING ENGINE</p>
+
+        <span>
+            © 2026 CORENEWS · VERSION 1.0
+        </span>
+
+    </footer>
+
+
+</body>
+</html>
+
